@@ -58,7 +58,7 @@ export function CalendarPage() {
           <Button variant="ghost" size="icon" aria-label={t('cal_prev')} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
             <ChevronLeft />
           </Button>
-          <h2 className="flex-1 text-center text-2xl">{monthTitle}</h2>
+          <h2 className="flex-1 text-center text-xl">{monthTitle}</h2>
           <Button variant="ghost" size="icon" aria-label={t('cal_next')} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
             <ChevronRight />
           </Button>
@@ -80,7 +80,7 @@ export function CalendarPage() {
                 aria-pressed={selected === iso}
                 aria-label={iso}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center rounded-xl text-lg',
+                  'flex min-h-12 flex-col items-center justify-center rounded-xl text-base',
                   selected === iso ? 'bg-rani text-on-rani' : iso === today ? 'border-2 border-rani' : 'bg-surface-2',
                 )}
               >
@@ -115,7 +115,7 @@ export function CalendarPage() {
         </div>
       </Card>
       {dayOrders.length === 0 ? (
-        <Card className="text-lg text-ink-muted">{t('cal_none')}</Card>
+        <Card className="text-base text-ink-muted">{t('cal_none')}</Card>
       ) : (
         <ul className="flex flex-col gap-2">
           {dayOrders.map((o) => (

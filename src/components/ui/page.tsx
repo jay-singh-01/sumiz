@@ -19,15 +19,15 @@ export function PageHeader({ title, subtitle, back, action }: { title: ReactNode
             if (back === true) navigate(-1)
             else navigate(back)
           }}
-          className="-ml-2 flex min-h-12 w-fit items-center gap-1 rounded-xl px-2 text-lg font-semibold text-indigo-royal"
+          className="-ml-2 flex min-h-11 w-fit items-center gap-1 rounded-xl px-2 text-base font-semibold text-indigo-royal"
         >
-          <ArrowLeft className="size-6" /> {t('back')}
+          <ArrowLeft className="size-5" /> {t('back')}
         </button>
       )}
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <h1 className="text-3xl break-words">{title}</h1>
-          {subtitle && <div className="mt-0.5 text-lg text-ink-muted">{subtitle}</div>}
+          <h1 className="text-2xl break-words">{title}</h1>
+          {subtitle && <div className="mt-0.5 text-base text-ink-muted">{subtitle}</div>}
         </div>
         {action}
       </div>
@@ -46,7 +46,7 @@ export function Chip({ selected, onClick, children }: { selected: boolean; onCli
         onClick()
       }}
       className={cn(
-        'min-h-12 rounded-full border-2 px-4 text-lg font-semibold transition',
+        'min-h-10 rounded-full border-2 px-3.5 text-[15px] font-semibold transition',
         selected ? 'border-rani bg-rani text-on-rani' : 'border-line bg-surface text-ink',
       )}
     >
@@ -71,7 +71,7 @@ export function Tabs<T extends string>({ value, onChange, items }: { value: T; o
             onChange(it.value)
           }}
           className={cn(
-            'min-h-12 flex-1 rounded-xl px-3 text-lg font-semibold transition',
+            'min-h-11 min-w-0 flex-1 rounded-xl px-1.5 text-[15px] leading-tight font-semibold transition',
             value === it.value ? 'bg-surface text-rani shadow' : 'text-ink-muted',
           )}
         >
@@ -96,7 +96,7 @@ export function Avatar({ name, size = 'md' }: { name: string; size?: 'md' | 'lg'
       className={cn(
         'grid shrink-0 place-items-center rounded-full font-display',
         AVATAR_COLORS[h % AVATAR_COLORS.length],
-        size === 'lg' ? 'size-20 text-4xl' : 'size-14 text-2xl',
+        size === 'lg' ? 'size-16 text-2xl' : 'size-11 text-lg',
       )}
     >
       {initial}

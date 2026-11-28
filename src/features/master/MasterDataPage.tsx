@@ -57,7 +57,7 @@ export function MasterDataPage() {
         <ArchCard title={t('master_seed')} icon={<Sparkles />}>
           <div className="flex items-center gap-4">
             <PeacockFeather className="h-20 w-10 shrink-0" />
-            <p className="text-lg">{t('master_seedHelp')}</p>
+            <p className="text-base">{t('master_seedHelp')}</p>
           </div>
           <Button
             block
@@ -124,9 +124,9 @@ function Row({ to, icon, title, meta, active, onToggle }: { to: string; icon: st
   return (
     <li className={cn('flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-sm', !active && 'opacity-60')}>
       <Link to={to} className="flex min-w-0 flex-1 items-center gap-3">
-        <span className="text-3xl">{icon}</span>
+        <span className="text-2xl">{icon}</span>
         <span className="min-w-0">
-          <span className="block truncate text-lg font-semibold">{title}</span>
+          <span className="block truncate text-base font-semibold">{title}</span>
           <span className="money block text-ink-muted">{meta}</span>
         </span>
       </Link>
@@ -135,7 +135,7 @@ function Row({ to, icon, title, meta, active, onToggle }: { to: string; icon: st
         onClick={onToggle}
         aria-pressed={active}
         className={cn(
-          'min-h-12 shrink-0 rounded-full px-4 font-semibold',
+          'min-h-11 shrink-0 rounded-full px-4 font-semibold',
           active ? 'bg-emerald-deep text-on-emerald' : 'border-2 border-line text-ink-muted',
         )}
       >
@@ -217,7 +217,7 @@ function GarmentEditor({ existing, nextSort }: { existing?: Stored<GarmentType>;
         </div>
         <div className="grid grid-cols-2 gap-3">
           <label className="flex flex-col gap-1">
-            <span className="text-lg font-semibold">{t('category')}</span>
+            <span className="text-base font-semibold">{t('category')}</span>
             <select className={inputClass} value={g.category} onChange={(e) => set('category', e.target.value as GarmentType['category'])}>
               {garmentCategorySchema.options.map((c) => (
                 <option key={c} value={c}>

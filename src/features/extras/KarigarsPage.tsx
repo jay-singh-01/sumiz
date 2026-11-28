@@ -74,10 +74,10 @@ export function KarigarsPage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={t('kar_title')} back="/more" />
-      {rows.length === 0 && <Card className="text-lg text-ink-muted">{t('kar_none')}</Card>}
+      {rows.length === 0 && <Card className="text-base text-ink-muted">{t('kar_none')}</Card>}
       {rows.map(({ k, s }) => (
         <ArchCard key={k.id} title={k.name} action={k.phone ? <Button asChild variant="ghost" size="icon"><a href={telLink(k.phone) ?? undefined} aria-label={t('call')}><Phone /></a></Button> : undefined}>
-          <div className="grid grid-cols-2 gap-2 text-lg sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 text-base sm:grid-cols-4">
             <div>
               <div className="text-sm text-ink-muted">{t('kar_rate')}</div>
               <div className="money font-bold">{formatINR(k.ratePerPiece)}</div>

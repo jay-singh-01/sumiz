@@ -131,15 +131,15 @@ export function BillPage() {
       <Card className="grid grid-cols-3 gap-2 text-center">
         <div>
           <div className="text-sm text-ink-muted">{t('ord_total')}</div>
-          <div className="money text-xl font-bold">{formatINR(totals.total)}</div>
+          <div className="money text-lg font-bold">{formatINR(totals.total)}</div>
         </div>
         <div>
           <div className="text-sm text-ink-muted">{t('bill_received')}</div>
-          <div className="money text-xl font-bold text-emerald-deep">{formatINR(paid)}</div>
+          <div className="money text-lg font-bold text-emerald-deep">{formatINR(paid)}</div>
         </div>
         <div>
           <div className="text-sm text-ink-muted">{t('ord_balance')}</div>
-          <div className={cn('money text-xl font-bold', due > 0 ? 'text-rani' : 'text-emerald-deep')}>{formatINR(due)}</div>
+          <div className={cn('money text-lg font-bold', due > 0 ? 'text-rani' : 'text-emerald-deep')}>{formatINR(due)}</div>
         </div>
       </Card>
 
@@ -151,19 +151,19 @@ export function BillPage() {
         </Button>
       )}
 
-      <div className="grid grid-cols-2 gap-2">
-        <Button data-tour="bill-share" variant="primary" disabled={!!busy} onClick={() => void exportAs('image')}>
+      <div className="grid grid-cols-3 gap-2">
+        <Button data-tour="bill-share" variant="primary" className="col-span-3" disabled={!!busy} onClick={() => void exportAs('image')}>
           {busy === 'image' ? <Loader2 className="animate-spin" /> : <ImageIcon />} {t('bill_shareImage')}
         </Button>
-        <Button variant="secondary" disabled={!!busy} onClick={() => void exportAs(isA4 ? 'a4' : 'pdf')}>
+        <Button variant="secondary" size="md" className="px-2" disabled={!!busy} onClick={() => void exportAs(isA4 ? 'a4' : 'pdf')}>
           {busy === 'pdf' || busy === 'a4' ? <Loader2 className="animate-spin" /> : <FileText />} {t('bill_sharePdf')}
         </Button>
-        <Button variant="secondary" size="md" onClick={() => window.print()}>
+        <Button variant="secondary" size="md" className="px-2" onClick={() => window.print()}>
           <Printer /> {t('bill_print')}
         </Button>
-        <Button asChild variant="secondary" size="md">
+        <Button asChild variant="secondary" size="md" className="px-2">
           <Link to={`/bills/${bill.id}/edit`}>
-            <Pencil /> {t('bill_edit')}
+            <Pencil /> {t('edit')}
           </Link>
         </Button>
       </div>
@@ -193,7 +193,7 @@ export function BillPage() {
             type="button"
             onClick={() => setShowRevisions((s) => !s)}
             aria-expanded={showRevisions}
-            className="flex min-h-12 items-center gap-2 font-semibold text-indigo-royal"
+            className="flex min-h-11 items-center gap-2 font-semibold text-indigo-royal"
           >
             <ChevronDown className={cn('size-5 transition', showRevisions && 'rotate-180')} /> {t('bill_revisions', { n: bill.revisions.length })}
           </button>

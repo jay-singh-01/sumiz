@@ -22,10 +22,10 @@ export function ArchCard({
 }) {
   return (
     <section className={cn('relative overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-sm', className)}>
-      <JharokhaArch className="pointer-events-none absolute -top-3 left-1/2 h-10 w-24 -translate-x-1/2 text-gold opacity-60" />
+      <JharokhaArch className="pointer-events-none absolute -top-2 left-1/2 h-6 w-14 -translate-x-1/2 text-gold opacity-50" />
       <header className="flex items-center gap-2 px-4 pt-5 pb-2">
-        {icon && <span className="text-rani [&_svg]:size-6">{icon}</span>}
-        <h2 className="flex-1 text-xl">{title}</h2>
+        {icon && <span className="text-rani [&_svg]:size-5">{icon}</span>}
+        <h2 className="flex-1 text-lg">{title}</h2>
         {action}
       </header>
       <GotaBorder className="mx-4 h-3 text-gold" />

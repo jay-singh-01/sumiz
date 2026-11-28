@@ -178,7 +178,7 @@ export function RemindersPage() {
 
       {tab === 'dues' && (
         <div className="flex flex-col gap-2">
-          <span className="text-lg font-semibold">{t('rem_olderThan')}</span>
+          <span className="text-base font-semibold">{t('rem_olderThan')}</span>
           <div className="flex flex-wrap gap-2">
             {THRESHOLDS.map((n) => (
               <Chip key={n} selected={minDays === n} onClick={() => setMinDays(n)}>
@@ -191,7 +191,7 @@ export function RemindersPage() {
 
       {tab === 'greeting' && (
         <div className="flex flex-col gap-2">
-          <span className="text-lg font-semibold">{t('gr_festival')}</span>
+          <span className="text-base font-semibold">{t('gr_festival')}</span>
           <div className="flex flex-wrap gap-2">
             {(['birthday', 'anniversary', ...FESTIVALS] as Festival[]).map((f) => (
               <Chip key={f} selected={festival === f} onClick={() => { setFestival(f); setCursor(0) }}>
@@ -203,7 +203,7 @@ export function RemindersPage() {
       )}
 
       {rows.length === 0 ? (
-        <Card className="flex items-center gap-4 text-lg text-ink-muted">
+        <Card className="flex items-center gap-4 text-base text-ink-muted">
           <Elephant className="h-14 w-20 shrink-0 text-indigo-royal/80" /> {empty}
         </Card>
       ) : (
@@ -217,7 +217,7 @@ export function RemindersPage() {
                   return ago ? t('rem_last', { ago }) : t('rem_never')
                 })()}
               </p>
-              <p className="rounded-xl bg-surface-2 p-3 text-lg whitespace-pre-line">{message(current.target)}</p>
+              <p className="rounded-xl bg-surface-2 p-3 text-base whitespace-pre-line">{message(current.target)}</p>
               <p className="mt-2 text-sm text-ink-muted">{t('rem_help')}</p>
               <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
                 <Button variant="success" onClick={() => doSend(current)}>
@@ -237,7 +237,7 @@ export function RemindersPage() {
               return (
                 <li key={r.key} className={cn('flex items-center gap-3 rounded-2xl border border-line bg-surface p-3', done && 'opacity-60', r.key === current?.key && 'ring-2 ring-emerald-deep')}>
                   <Link to={r.link} className="min-w-0 flex-1">
-                    <span className="block truncate text-lg font-semibold">{r.title}</span>
+                    <span className="block truncate text-base font-semibold">{r.title}</span>
                     <span className="money block text-ink-muted">{r.detail}</span>
                     <span className="block text-sm text-ink-muted">{ago ? t('rem_last', { ago }) : t('rem_never')}</span>
                   </Link>

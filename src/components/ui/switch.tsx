@@ -18,9 +18,9 @@ export function SwitchRow({
 }) {
   const id = useId()
   return (
-    <div className="flex min-h-14 items-center gap-3">
+    <div className="flex min-h-12 items-center gap-3">
       <label htmlFor={id} className="flex-1 cursor-pointer">
-        <span className="block text-lg font-semibold">{label}</span>
+        <span className="block text-base font-semibold">{label}</span>
         {hint && <span className="block text-base text-ink-muted">{hint}</span>}
       </label>
       <S.Root
@@ -31,9 +31,9 @@ export function SwitchRow({
           haptic('tap')
           onCheckedChange(v)
         }}
-        className="relative h-9 w-16 shrink-0 rounded-full bg-line transition data-[state=checked]:bg-emerald-deep disabled:opacity-50"
+        className="relative h-7 w-12 shrink-0 rounded-full bg-line transition data-[state=checked]:bg-emerald-deep disabled:opacity-50"
       >
-        <S.Thumb className="block size-7 translate-x-1 rounded-full bg-white shadow transition data-[state=checked]:translate-x-8" />
+        <S.Thumb className="block size-5 translate-x-1 rounded-full bg-white shadow transition data-[state=checked]:translate-x-6" />
       </S.Root>
     </div>
   )

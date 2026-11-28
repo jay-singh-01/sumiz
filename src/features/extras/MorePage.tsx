@@ -45,7 +45,7 @@ export function MorePage() {
           <Link
             key={x.to}
             to={x.to}
-            className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-line bg-surface p-3 text-center text-lg font-semibold text-indigo-royal shadow-sm active:border-rani [&_svg]:size-8 [&_svg]:text-rani"
+            className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-line bg-surface p-3 text-center text-[15px] leading-tight font-semibold text-indigo-royal shadow-sm active:border-rani [&_svg]:size-6 [&_svg]:text-rani"
           >
             {x.icon}
             {t(x.label)}
@@ -58,7 +58,7 @@ export function MorePage() {
               navigate('/')
               setTimeout(() => startTour(TOURS[0].steps), 400)
             }}
-            className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-marigold bg-marigold/10 p-3 text-center text-lg font-semibold text-indigo-royal [&_svg]:size-8 [&_svg]:text-gold-deep"
+            className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-marigold bg-marigold/10 p-3 text-center text-[15px] leading-tight font-semibold text-indigo-royal [&_svg]:size-6 [&_svg]:text-gold-deep"
           >
             <HelpCircle />
             {t('help_tour')}

@@ -95,8 +95,8 @@ export function LedgerTab({ customer }: { customer: Stored<Customer> }) {
   return (
     <div className="flex flex-col gap-4">
       <Card className="flex flex-col items-center gap-1 py-5 text-center">
-        <span className="text-lg text-ink-muted">{balance >= 0 ? t('led_balance') : t('led_credit')}</span>
-        <BalanceText balance={balance} className="text-4xl" />
+        <span className="text-base text-ink-muted">{balance >= 0 ? t('led_balance') : t('led_credit')}</span>
+        <BalanceText balance={balance} className="text-3xl" />
       </Card>
 
       {balance > 0 && (
@@ -197,13 +197,13 @@ export function LedgerTab({ customer }: { customer: Stored<Customer> }) {
           <header className="flex items-center gap-3 border-b-2 border-[#c9971c] pb-3">
             <img src={settings.logoUrl ?? logoUrl} alt="" className="size-12" />
             <div>
-              <div className="text-2xl text-rani" style={{ fontFamily: '"Rozha One", serif' }}>
+              <div className="text-xl text-rani" style={{ fontFamily: '"Rozha One", serif' }}>
                 {settings.shopName}
               </div>
               <div className="text-ink-muted">{settings.subLine}</div>
             </div>
           </header>
-          <h2 className="mt-3 text-xl text-indigo-royal" style={{ fontFamily: '"Rozha One", serif' }}>
+          <h2 className="mt-3 text-lg text-indigo-royal" style={{ fontFamily: '"Rozha One", serif' }}>
             {t('led_statement')}
           </h2>
           <p className="font-semibold">
@@ -234,7 +234,7 @@ export function LedgerTab({ customer }: { customer: Stored<Customer> }) {
           </table>
           <div className={cn('mt-3 rounded-xl px-3 py-2 text-center text-white', balance > 0 ? 'bg-rani' : 'bg-emerald-deep')}>
             <div className="text-sm">{balance > 0 ? t('led_balance') : balance < 0 ? t('led_credit') : t('led_settled')}</div>
-            <div className="money text-2xl font-bold">{formatINR(Math.abs(balance))}</div>
+            <div className="money text-xl font-bold">{formatINR(Math.abs(balance))}</div>
           </div>
           {settings.upiId && balance > 0 && <p className="mt-2 text-center text-ink-muted">UPI: {settings.upiId}</p>}
           <p className="mt-3 text-center text-rani" style={{ fontFamily: '"Rozha One", serif' }}>

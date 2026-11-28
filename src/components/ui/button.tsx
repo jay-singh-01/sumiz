@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn'
 import { haptic } from '@/lib/haptics'
 
 const buttonVariants = cva(
-  'inline-flex select-none items-center justify-center gap-2 rounded-2xl font-semibold transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-6 [&_svg]:shrink-0',
+  'inline-flex select-none items-center justify-center gap-2 rounded-2xl font-semibold transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-5 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -16,9 +16,9 @@ const buttonVariants = cva(
         ghost: 'text-indigo-royal hover:bg-surface-2',
       },
       size: {
-        md: 'min-h-12 px-4 text-lg',
-        lg: 'min-h-14 px-5 text-xl',
-        icon: 'size-12',
+        md: 'min-h-11 px-4 text-base',
+        lg: 'min-h-12 px-5 text-lg',
+        icon: 'size-11',
       },
       block: { true: 'w-full' },
     },

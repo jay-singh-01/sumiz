@@ -88,7 +88,7 @@ function CustomerForm({ existing, all }: { existing?: Stored<Customer>; all: Sto
 
       {draft.restored && (
         <Card className="flex flex-wrap items-center gap-3 border-marigold bg-marigold/15">
-          <span className="flex-1 text-lg">📝 {t('draftRestored')}</span>
+          <span className="flex-1 text-base">📝 {t('draftRestored')}</span>
           <Button
             variant="ghost"
             size="md"
@@ -116,7 +116,7 @@ function CustomerForm({ existing, all }: { existing?: Stored<Customer>; all: Sto
           onChange={(e) => set('phone', e.target.value)}
         />
         {duplicate && (
-          <p role="alert" className="-mt-2 rounded-xl bg-marigold/20 p-3 text-lg">
+          <p role="alert" className="-mt-2 rounded-xl bg-marigold/20 p-3 text-base">
             ⚠️ {t('cust_dupPhone', { name: duplicate.name })}{' '}
             <Link to={`/customers/${duplicate.id}`} className="font-semibold text-indigo-royal underline">
               {t('openExisting')}
@@ -134,7 +134,7 @@ function CustomerForm({ existing, all }: { existing?: Stored<Customer>; all: Sto
           type="button"
           onClick={() => setMore((m) => !m)}
           aria-expanded={more}
-          className="flex min-h-12 items-center gap-2 text-lg font-semibold text-indigo-royal"
+          className="flex min-h-11 items-center gap-2 text-base font-semibold text-indigo-royal"
         >
           <ChevronDown className={`size-6 transition ${more ? 'rotate-180' : ''}`} /> {t('moreDetails')}
         </button>
@@ -144,7 +144,7 @@ function CustomerForm({ existing, all }: { existing?: Stored<Customer>; all: Sto
             <TextField label={t('cust_altPhone')} value={c.altPhone} error={errors.altPhone} inputMode="tel" onChange={(e) => set('altPhone', e.target.value)} />
             <TextAreaField label={t('cust_address')} value={c.address} onChange={(e) => set('address', e.target.value)} />
             <div className="flex flex-col gap-2">
-              <span className="text-lg font-semibold">{t('cust_tags')}</span>
+              <span className="text-base font-semibold">{t('cust_tags')}</span>
               <div className="flex flex-wrap gap-2">
                 {CUSTOMER_TAGS.map((tag) => (
                   <Chip

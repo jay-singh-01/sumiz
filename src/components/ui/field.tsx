@@ -2,12 +2,12 @@ import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttri
 import { cn } from '@/lib/cn'
 
 export const inputClass =
-  'min-h-14 w-full rounded-xl border-2 border-line bg-surface px-4 text-xl text-ink placeholder:text-ink-muted/70 focus:border-rani focus:outline-none disabled:opacity-60'
+  'min-h-12 w-full rounded-xl border-2 border-line bg-surface px-4 text-base text-ink placeholder:text-ink-muted/70 focus:border-rani focus:outline-none disabled:opacity-60'
 
 function Wrap({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-lg font-semibold">
+      <label htmlFor={id} className="text-base font-semibold">
         {label}
       </label>
       {children}

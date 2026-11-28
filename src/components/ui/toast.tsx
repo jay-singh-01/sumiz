@@ -56,8 +56,8 @@ export function Toaster() {
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
             className="pointer-events-auto relative flex w-full max-w-md items-center gap-3 overflow-hidden rounded-2xl bg-indigo-royal px-4 py-3 text-on-indigo shadow-xl"
           >
-            <CheckCircle2 className="size-6 shrink-0" />
-            <span className="flex-1 text-lg">{item.message}</span>
+            <CheckCircle2 className="size-5 shrink-0" />
+            <span className="flex-1 text-base">{item.message}</span>
             {item.undo && (
               <button
                 type="button"
@@ -65,7 +65,7 @@ export function Toaster() {
                   item.undo?.()
                   dismiss(item.id)
                 }}
-                className="flex min-h-12 items-center gap-1 rounded-xl bg-marigold px-3 text-lg font-bold text-on-marigold"
+                className="flex min-h-11 items-center gap-1 rounded-xl bg-marigold px-3 text-base font-bold text-on-marigold"
               >
                 <Undo2 className="size-5" /> {t('undo')}
               </button>

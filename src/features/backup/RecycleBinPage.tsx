@@ -54,7 +54,7 @@ export function RecycleBinPage() {
     <div className="flex flex-col gap-4">
       <PageHeader title={t('rb_title')} subtitle={t('rb_help')} back="/backup" />
       {deleted.length === 0 ? (
-        <Card className="flex items-center gap-4 text-lg text-ink-muted">
+        <Card className="flex items-center gap-4 text-base text-ink-muted">
           <Elephant className="h-14 w-20 shrink-0 text-indigo-royal/80" /> {t('rb_empty')}
         </Card>
       ) : (
@@ -65,7 +65,7 @@ export function RecycleBinPage() {
               <li key={`${kind.coll}/${doc.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold text-gold-deep">{t(kind.label)}</div>
-                  <div className="truncate text-lg font-semibold">{title}</div>
+                  <div className="truncate text-base font-semibold">{title}</div>
                   <div className="text-sm text-ink-muted">
                     {t('rb_deletedBy', { name: nameOf(doc.deletedBy), date: doc.deletedAt ? formatDate(doc.deletedAt.toDate()) : '—' })}
                   </div>

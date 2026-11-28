@@ -14,14 +14,14 @@ export function Screen({ title, help, children }: { title: string; help?: string
     <main className="mx-auto flex min-h-svh w-full max-w-md flex-col px-4 py-6">
       <header className="mb-4 flex items-center gap-3">
         <img src={logoUrl} alt="" className="size-12" />
-        <span className="flex-1 font-display text-2xl text-rani">{t('appName')}</span>
+        <span className="flex-1 font-display text-xl text-rani">{t('appName')}</span>
         <Button variant="secondary" size="md" className="border-gold" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}>
           {lang === 'hi' ? 'English' : 'हिंदी'}
         </Button>
       </header>
       <LeheriyaDivider className="mb-6" />
-      <h1 className="text-3xl">{title}</h1>
-      {help && <p className="mt-2 text-lg text-ink-muted">{help}</p>}
+      <h1 className="text-2xl">{title}</h1>
+      {help && <p className="mt-2 text-base text-ink-muted">{help}</p>}
       <div className="mt-6 flex flex-1 flex-col gap-4">{children}</div>
     </main>
   )
@@ -37,7 +37,7 @@ export function BigButton({
 export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-lg font-semibold">{label}</span>
+      <span className="text-base font-semibold">{label}</span>
       {children}
       {hint && !error && <span className="text-base text-ink-muted">{hint}</span>}
       {error && (
@@ -51,7 +51,7 @@ export function Field({ label, hint, error, children }: { label: string; hint?: 
 
 export function FullScreenMessage({ children }: { children: ReactNode }) {
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-4 text-center text-xl text-indigo-royal">
+    <main className="flex min-h-svh flex-col items-center justify-center gap-4 px-4 text-center text-lg text-indigo-royal">
       <img src={logoUrl} alt="" className="size-20 animate-pulse" />
       {children}
     </main>
@@ -66,7 +66,7 @@ export function PinPad({ value, onChange, disabled }: { value: string; onChange:
     navigator.vibrate?.(15)
     onChange(value + d)
   }
-  const key = 'h-16 rounded-2xl bg-surface text-3xl font-semibold shadow money active:bg-marigold/30 disabled:opacity-50'
+  const key = 'h-16 rounded-2xl bg-surface text-2xl font-semibold shadow money active:bg-marigold/30 disabled:opacity-50'
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex gap-4" aria-label={`${value.length}/4`}>
@@ -88,7 +88,7 @@ export function PinPad({ value, onChange, disabled }: { value: string; onChange:
           type="button"
           disabled={disabled}
           onClick={() => onChange(value.slice(0, -1))}
-          className="h-16 rounded-2xl text-lg font-semibold text-indigo-royal"
+          className="h-16 rounded-2xl text-base font-semibold text-indigo-royal"
         >
           ⌫ {t('delete')}
         </button>

@@ -110,8 +110,8 @@ export function OrderDetailPage() {
 
       {created && (
         <Card className="flex flex-col gap-3 border-2 border-emerald-deep bg-emerald-deep/10">
-          <p className="flex items-center gap-2 text-xl font-semibold text-emerald-deep">
-            <CheckCircle2 className="size-7" /> {t('ord_saved', { num: order.orderNumber })}
+          <p className="flex items-center gap-2 text-lg font-semibold text-emerald-deep">
+            <CheckCircle2 className="size-5" /> {t('ord_saved', { num: order.orderNumber })}
           </p>
           {waConfirm && (
             <Button asChild variant="success" block>
@@ -135,24 +135,24 @@ export function OrderDetailPage() {
 
       {/* Pipeline stepper + the one big next-step button. */}
       <Card className="flex flex-col gap-3">
-        <ol className="flex items-center gap-1 overflow-x-auto pb-1" aria-label={t('ord_changeStatus')}>
+        {/* All steps always visible: equal columns, a bar underneath shows progress. */}
+        <ol className="-mx-2 grid gap-0.5" style={{ gridTemplateColumns: `repeat(${PIPELINE.length}, minmax(0, 1fr))` }} aria-label={t('ord_changeStatus')}>
           {PIPELINE.map((s, i) => {
             const reached = order.status !== 'cancelled' && PIPELINE.indexOf(order.status) >= i
             const current = s === order.status
             return (
-              <li key={s} className="flex items-center gap-1">
-                <span
-                  className={cn(
-                    'flex flex-col items-center rounded-xl px-2 py-1 text-center text-sm font-semibold whitespace-nowrap',
-                    current ? 'bg-rani text-on-rani' : reached ? 'text-emerald-deep' : 'text-ink-muted',
-                  )}
-                >
-                  <span className="text-xl" aria-hidden>
-                    {STATUS_ICON[s]}
-                  </span>
-                  {t(`status_${s}`)}
+              <li
+                key={s}
+                aria-current={current ? 'step' : undefined}
+                className={cn(
+                  'flex min-w-0 flex-col items-center gap-0.5 rounded-lg border-b-[3px] py-1 text-center text-[10.5px] leading-tight font-semibold tracking-tight',
+                  current ? 'border-rani bg-rani text-on-rani' : reached ? 'border-emerald-deep text-emerald-deep' : 'border-line text-ink-muted',
+                )}
+              >
+                <span className="text-base" aria-hidden>
+                  {STATUS_ICON[s]}
                 </span>
-                {i < PIPELINE.length - 1 && <span className={cn('h-0.5 w-3 shrink-0', reached ? 'bg-emerald-deep' : 'bg-line')} />}
+                <span className="max-w-full">{t(`status_${s}`)}</span>
               </li>
             )
           })}
@@ -196,7 +196,7 @@ export function OrderDetailPage() {
       {on('karigars') && (karigars?.length ?? 0) > 0 && (
         <Card>
           <label className="flex flex-col gap-1">
-            <span className="text-lg font-semibold">🧵 {t('kar_assign')}</span>
+            <span className="text-base font-semibold">🧵 {t('kar_assign')}</span>
             <select
               className={inputClass}
               value={order.karigarId ?? ''}
@@ -214,17 +214,17 @@ export function OrderDetailPage() {
       )}
 
       <Card className="grid grid-cols-3 gap-2">
-        <Button asChild variant="success" size="md" className={cn('min-h-16 flex-col gap-0.5 px-1 text-base', !waChat && 'pointer-events-none opacity-40')}>
+        <Button asChild variant="success" size="md" className={cn('min-h-14 flex-col gap-0.5 px-1 text-base', !waChat && 'pointer-events-none opacity-40')}>
           <a href={waChat ?? undefined} target="_blank" rel="noreferrer">
             <MessageCircle /> {t('whatsapp')}
           </a>
         </Button>
-        <Button asChild variant="secondary" size="md" className={cn('min-h-16 flex-col gap-0.5 px-1 text-base', !tel && 'pointer-events-none opacity-40')}>
+        <Button asChild variant="secondary" size="md" className={cn('min-h-14 flex-col gap-0.5 px-1 text-base', !tel && 'pointer-events-none opacity-40')}>
           <a href={tel ?? undefined}>
             <Phone /> {t('call')}
           </a>
         </Button>
-        <Button asChild variant="secondary" size="md" className="min-h-16 flex-col gap-0.5 px-1 text-base">
+        <Button asChild variant="secondary" size="md" className="min-h-14 flex-col gap-0.5 px-1 text-base">
           <Link to={`/orders/${order.id}/edit`}>
             <Pencil /> {t('edit')}
           </Link>
@@ -232,7 +232,7 @@ export function OrderDetailPage() {
       </Card>
 
       <ArchCard title={t('ord_dates')} icon={<CalendarDays />}>
-        <div className="flex flex-col gap-1 text-lg">
+        <div className="flex flex-col gap-1 text-base">
           <div>
             {t('ord_orderDate')}: <span className="money font-semibold">{formatDate(fromISODate(order.orderDate))}</span>
           </div>
@@ -258,16 +258,19 @@ export function OrderDetailPage() {
             }
             return (
               <li key={i} className="border-b border-line pb-3 last:border-0">
-                <div className="flex justify-between gap-2 text-lg">
+                <div className="flex justify-between gap-2 text-base">
                   <span className="font-semibold">
                     {g?.icon} {item.garmentName} {item.qty > 1 && `×${item.qty}`}
                   </span>
                   <span className="money font-bold">{formatINR(itemTotal(item))}</span>
                 </div>
-                <div className="money text-ink-muted">
-                  {formatINR(item.rate)}
-                  {item.addOns.map((a) => ` + ${a.name} ${formatINR(a.rate)}`).join('')}
-                </div>
+                {/* Breakdown only when it adds something beyond the total. */}
+                {(item.qty > 1 || item.addOns.length > 0) && (
+                  <div className="money text-sm text-ink-muted">
+                    {formatINR(item.rate)}
+                    {item.addOns.map((a) => ` + ${a.name} ${formatINR(a.rate)}`).join('')}
+                  </div>
+                )}
                 {item.fabricNotes && <div>🧵 {item.fabricNotes}</div>}
                 {!item.fabricByCustomer && <div className="text-ink-muted">({t('ord_fabric')}: {t('no')})</div>}
                 {item.notes && <div className="whitespace-pre-line">📝 {item.notes}</div>}
@@ -300,7 +303,7 @@ export function OrderDetailPage() {
             )
           })}
         </ul>
-        <div className="mt-3 flex flex-col gap-1 border-t-2 border-gold pt-3 text-lg">
+        <div className="mt-3 flex flex-col gap-1 border-t-2 border-gold pt-3 text-base">
           <div className="flex justify-between">
             <span>{t('ord_total')}</span>
             <span className="money font-bold">{formatINR(total)}</span>
@@ -313,7 +316,7 @@ export function OrderDetailPage() {
           )}
           <div className="flex justify-between rounded-xl bg-rani px-3 py-2 text-on-rani">
             <span>{t('ord_balance')}</span>
-            <span className="money text-2xl font-bold">{formatINR(Math.max(0, total - paid))}</span>
+            <span className="money text-xl font-bold">{formatINR(Math.max(0, total - paid))}</span>
           </div>
         </div>
       </ArchCard>
@@ -350,7 +353,7 @@ export function OrderDetailPage() {
         <D.Portal>
           <D.Overlay className="fixed inset-0 z-50 bg-black/40" />
           <D.Content className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md rounded-[var(--radius-card)] border-2 border-gold bg-surface p-4 shadow-2xl">
-            <D.Title className="mb-3 font-display text-2xl text-indigo-royal">{t('ord_changeStatus')}</D.Title>
+            <D.Title className="mb-3 font-display text-xl text-indigo-royal">{t('ord_changeStatus')}</D.Title>
             <D.Description className="sr-only">{order.orderNumber}</D.Description>
             <div className="flex flex-col gap-2">
               {ORDER_STATUSES.map((s) => (

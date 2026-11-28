@@ -103,6 +103,7 @@ function Display() {
   const [prefs, setPrefs] = useDisplayPrefs()
   return (
     <ArchCard title={t('display')} icon={<Type />}>
+      <p className="mb-2 font-semibold">भाषा / Language</p>
       <div className="mb-3 grid grid-cols-2 gap-3">
         <Button variant={lang === 'hi' ? 'primary' : 'secondary'} onClick={() => setLang('hi')}>
           हिंदी
@@ -161,7 +162,7 @@ function Team() {
           onChange={(e) => setEmail(e.target.value)}
         />
         <label className="flex flex-col gap-1">
-          <span className="text-lg font-semibold">{t('inviteRole')}</span>
+          <span className="text-base font-semibold">{t('inviteRole')}</span>
           <select className={inputClass} value={role} onChange={(e) => setRole(e.target.value as 'helper' | 'admin')}>
             <option value="helper">{t('role_helper')}</option>
             <option value="admin">{t('role_admin')}</option>
@@ -280,8 +281,9 @@ export function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-3xl">{t('settingsTitle')}</h1>
+      <h1 className="text-2xl">{t('settingsTitle')}</h1>
       <Conflicts />
+      <Display />
       <Button asChild block>
         <Link to="/backup">
           <ShieldCheck /> {t('bk_title')}
@@ -289,7 +291,6 @@ export function SettingsPage() {
       </Button>
       <ShopDetails />
       <TemplatesEditor />
-      <Display />
       <ExtrasSettings />
       {isManager && (
         <Button asChild variant="secondary" block>

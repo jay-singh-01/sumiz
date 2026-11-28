@@ -28,14 +28,14 @@ function BigTile({ to, label, icon, className, delay, tour }: { to: string; labe
         to={to}
         onClick={() => haptic('tap')}
         className={cn(
-          'relative flex aspect-[5/4] flex-col items-center justify-center gap-2 overflow-hidden rounded-[var(--radius-card)] p-3 text-center shadow-lg transition active:scale-[0.97] [&_svg]:size-12',
+          'relative flex min-h-28 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[var(--radius-card)] p-3 text-center shadow-lg transition active:scale-[0.97] [&_svg]:size-9',
           className,
         )}
       >
         <span className="pointer-events-none absolute -right-6 -bottom-6 size-24 rounded-full bg-white/10" />
         <span className="pointer-events-none absolute -top-4 -left-4 size-16 rounded-full bg-white/10" />
         {icon}
-        <span className="text-2xl font-bold leading-tight">{label}</span>
+        <span className="text-lg font-bold leading-tight">{label}</span>
       </Link>
     </motion.div>
   )
@@ -43,7 +43,7 @@ function BigTile({ to, label, icon, className, delay, tour }: { to: string; labe
 
 function Empty({ art, text }: { art: ReactNode; text: string }) {
   return (
-    <div className="flex items-center gap-4 py-2 text-lg text-ink-muted">
+    <div className="flex items-center gap-4 py-2 text-base text-ink-muted">
       <span className="shrink-0">{art}</span>
       {text}
     </div>
@@ -59,7 +59,7 @@ function OrderMiniList({ orders }: { orders: Stored<Order>[] }) {
         <li key={o.id}>
           <Link to={`/orders/${o.id}`} className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 active:bg-line">
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-lg font-semibold">
+              <span className="block truncate text-base font-semibold">
                 {o.urgent && '🔥 '}
                 {o.customerName}
               </span>
@@ -70,7 +70,7 @@ function OrderMiniList({ orders }: { orders: Stored<Order>[] }) {
         </li>
       ))}
       {orders.length > 5 && (
-        <Link to="/orders" className="min-h-12 px-1 font-semibold text-indigo-royal underline">
+        <Link to="/orders" className="min-h-11 px-1 font-semibold text-indigo-royal underline">
           {t('ord_more', { n: orders.length - 5 })}
         </Link>
       )}
@@ -108,8 +108,8 @@ export function HomePage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-3xl">{t('welcome', { name: member.name })} 🙏</h1>
-        <p className="text-lg text-ink-muted">{today}</p>
+        <h1 className="text-2xl">{t('welcome', { name: member.name })} 🙏</h1>
+        <p className="text-base text-ink-muted">{today}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
@@ -122,9 +122,9 @@ export function HomePage() {
       {showBackupBanner && (
         <Link
           to="/backup"
-          className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-marigold bg-marigold/15 px-4 py-3 text-lg font-semibold text-ink"
+          className="flex min-h-12 items-center gap-3 rounded-2xl border-2 border-marigold bg-marigold/15 px-4 py-3 text-base font-semibold text-ink"
         >
-          <ShieldCheck className="size-6 shrink-0 text-gold-deep" /> <span className="flex-1">{t('bk_banner')}</span>
+          <ShieldCheck className="size-5 shrink-0 text-gold-deep" /> <span className="flex-1">{t('bk_banner')}</span>
           <span className="rounded-xl bg-marigold px-3 py-1 text-on-marigold">{t('bk_bannerBtn')}</span>
         </Link>
       )}
@@ -132,15 +132,15 @@ export function HomePage() {
       {toRemind > 0 && (
         <Link
           to="/reminders"
-          className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-emerald-deep bg-emerald-deep/10 px-4 py-3 text-lg font-semibold text-emerald-deep"
+          className="flex min-h-12 items-center gap-3 rounded-2xl border-2 border-emerald-deep bg-emerald-deep/10 px-4 py-3 text-base font-semibold text-emerald-deep"
         >
-          <BellRing className="size-6" /> {t('rem_homeCard', { n: toRemind })} →
+          <BellRing className="size-5" /> {t('rem_homeCard', { n: toRemind })} →
         </Link>
       )}
 
       {lowStock > 0 && (
-        <Link to="/materials" className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-danger bg-danger/10 px-4 py-3 text-lg font-semibold text-danger">
-          <Package className="size-6 shrink-0" /> {t('mat_low', { n: lowStock })} →
+        <Link to="/materials" className="flex min-h-12 items-center gap-3 rounded-2xl border-2 border-danger bg-danger/10 px-4 py-3 text-base font-semibold text-danger">
+          <Package className="size-5 shrink-0" /> {t('mat_low', { n: lowStock })} →
         </Link>
       )}
 
@@ -167,7 +167,7 @@ export function HomePage() {
           <div className="flex items-center gap-4">
             <PeacockFeather className="h-16 w-8 shrink-0" />
             <div>
-              <div className={`money text-3xl font-bold ${dues > 0 ? 'text-rani' : 'text-emerald-deep'}`}>{formatINR(dues)}</div>
+              <div className={`money text-2xl font-bold ${dues > 0 ? 'text-rani' : 'text-emerald-deep'}`}>{formatINR(dues)}</div>
               <div className="text-ink-muted">{dues > 0 ? t('dues_customers', { n: debtors }) : t('empty_dues')}</div>
             </div>
           </div>

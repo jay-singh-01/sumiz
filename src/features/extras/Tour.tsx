@@ -92,7 +92,7 @@ export function TourOverlay() {
           className="absolute inset-x-4 mx-auto max-w-md rounded-[var(--radius-card)] border-2 border-gold bg-surface p-4 shadow-2xl"
           style={rect ? (below ? { top: Math.min(rect.bottom + pad + 12, window.innerHeight - 200) } : { bottom: window.innerHeight - rect.top + pad + 12 }) : { bottom: 24 }}
         >
-          <p className="text-xl leading-snug">{lang === 'hi' ? step.hi : step.en}</p>
+          <p className="text-lg leading-snug">{lang === 'hi' ? step.hi : step.en}</p>
           <div className="mt-3 flex items-center gap-2">
             <span className="flex-1 text-ink-muted">
               {i + 1} / {s.length}

@@ -52,7 +52,7 @@ const SAMPLE_BILL: BillView = {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-2xl">{title}</h2>
+      <h2 className="text-xl">{title}</h2>
       {children}
     </section>
   )
@@ -74,7 +74,7 @@ export function DesignPage() {
   return (
     <div className="flex flex-col gap-10">
       <div>
-        <h1 className="text-4xl">Design system</h1>
+        <h1 className="text-3xl">Design system</h1>
         <p className="text-ink-muted">“Rajasthani Royal Boutique” — tokens, type, components, motifs and the bill.</p>
       </div>
 
@@ -110,11 +110,11 @@ export function DesignPage() {
 
       <Section title="Typography">
         <Card className="flex flex-col gap-2">
-          <p className="font-display text-5xl text-rani">गोटा & धागा</p>
-          <p className="font-display text-3xl text-indigo-royal">Rozha One — क्ष त्र श्र ज्ञ प्र्</p>
-          <p className="text-xl">Mukta body text: नमस्ते रीना जी, आपके कपड़े तैयार हैं। Your clothes are ready.</p>
+          <p className="font-display text-4xl text-rani">गोटा & धागा</p>
+          <p className="font-display text-2xl text-indigo-royal">Rozha One — क्ष त्र श्र ज्ञ प्र्</p>
+          <p className="text-lg">Mukta body text: नमस्ते रीना जी, आपके कपड़े तैयार हैं। Your clothes are ready.</p>
           <p className="text-ink-muted">Secondary: अंतिम नाप 3 महीने पहले लिया गया</p>
-          <p className="money text-3xl font-bold">{formatINR(125000)} · {formatINR(850.5)} · {formatINR(99)}</p>
+          <p className="money text-2xl font-bold">{formatINR(125000)} · {formatINR(850.5)} · {formatINR(99)}</p>
         </Card>
       </Section>
 

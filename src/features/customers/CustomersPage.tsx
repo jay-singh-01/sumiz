@@ -61,14 +61,14 @@ export function CustomersPage() {
 
       <div className="sticky top-[4.6rem] z-20 -mx-4 mb-4 bg-ivory/95 px-4 pb-2 backdrop-blur md:static md:mx-0 md:bg-transparent md:px-0">
         <div className="relative" data-tour="customer-search">
-          <Search className="pointer-events-none absolute top-1/2 left-4 size-6 -translate-y-1/2 text-ink-muted" />
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-muted" />
           <input
             type="search"
             value={q}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('cust_search')}
             aria-label={t('cust_search')}
-            className="min-h-14 w-full rounded-2xl border-2 border-line bg-surface pr-14 pl-13 text-xl focus:border-rani focus:outline-none"
+            className="min-h-12 w-full rounded-2xl border-2 border-line bg-surface pr-14 pl-13 text-lg focus:border-rani focus:outline-none"
           />
           {q && (
             <button
@@ -77,7 +77,7 @@ export function CustomersPage() {
               onClick={() => setQuery('')}
               className="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-ink-muted"
             >
-              <X className="size-6" />
+              <X className="size-5" />
             </button>
           )}
         </div>
@@ -97,7 +97,7 @@ export function CustomersPage() {
       ) : results.length === 0 ? (
         <Card className="flex flex-col items-center gap-3 py-8 text-center">
           <Elephant className="h-24 w-36 text-indigo-royal/80" />
-          <p className="text-xl">{q ? t('cust_noMatch', { q }) : t('cust_none')}</p>
+          <p className="text-lg">{q ? t('cust_noMatch', { q }) : t('cust_none')}</p>
         </Card>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -109,7 +109,7 @@ export function CustomersPage() {
               >
                 <Avatar name={c.name} />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xl font-semibold">{c.name}</div>
+                  <div className="truncate text-lg font-semibold">{c.name}</div>
                   <div className="flex flex-wrap gap-x-3 text-ink-muted">
                     {c.phone && (
                       <span className="money inline-flex items-center gap-1">
@@ -126,7 +126,7 @@ export function CustomersPage() {
                   </div>
                   <TagChips tags={c.tags ?? []} />
                 </div>
-                {(balances.get(c.id) ?? 0) > 0 && <BalanceText balance={balances.get(c.id)!} className="text-lg" />}
+                {(balances.get(c.id) ?? 0) > 0 && <BalanceText balance={balances.get(c.id)!} className="text-base" />}
               </Link>
             </motion.li>
           ))}

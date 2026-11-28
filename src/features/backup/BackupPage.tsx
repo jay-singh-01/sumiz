@@ -121,7 +121,7 @@ export function BackupPage() {
       <PageHeader title={t('bk_title')} back="/settings" />
 
       <ArchCard title={t('bk_download')} icon={<CloudDownload />}>
-        <p className="mb-1 text-lg">{t('bk_downloadHelp')}</p>
+        <p className="mb-1 text-base">{t('bk_downloadHelp')}</p>
         <p className="mb-3 text-ink-muted">{last ? t('bk_last', { when: formatDate(new Date(last)) }) : t('bk_never')}</p>
         <div className="flex flex-col gap-2">
           <Button block disabled={!!busy} onClick={() => void take('share')}>
@@ -200,7 +200,7 @@ function RestoreCard({ shopId }: { shopId: string }) {
 
   return (
     <ArchCard title={t('bk_restore')} icon={<RotateCcw />}>
-      <p className="mb-3 text-lg">{t('bk_restoreHelp')}</p>
+      <p className="mb-3 text-base">{t('bk_restoreHelp')}</p>
       <input
         ref={input}
         type="file"
@@ -261,9 +261,9 @@ function RestoreCard({ shopId }: { shopId: string }) {
             </table>
           </div>
           {plan.items.length === 0 ? (
-            <Card className="text-lg text-emerald-deep">{t('bk_nothing')}</Card>
+            <Card className="text-base text-emerald-deep">{t('bk_nothing')}</Card>
           ) : progress !== null ? (
-            <p className="flex items-center gap-2 text-lg">
+            <p className="flex items-center gap-2 text-base">
               <Loader2 className="animate-spin" /> {t('bk_applying', { done: progress, n: plan.items.length })}
             </p>
           ) : (

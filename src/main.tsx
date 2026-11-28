@@ -11,8 +11,8 @@ import { Splash } from './app/Splash'
 function StartupError({ message }: { message: string }) {
   return (
     <main className="mx-auto flex min-h-svh max-w-xl flex-col justify-center gap-4 px-4 py-8">
-      <h1 className="text-3xl">ऐप शुरू नहीं हो पाया · The app couldn’t start</h1>
-      <p className="text-lg">
+      <h1 className="text-2xl">ऐप शुरू नहीं हो पाया · The app couldn’t start</h1>
+      <p className="text-base">
         कृपया दोबारा खोलें। समस्या बनी रहे तो एडमिन को बताएँ। · Please reopen the app. If this keeps happening, tell the admin.
       </p>
       <pre className="overflow-x-auto rounded-xl border border-line bg-surface p-4 text-sm whitespace-pre-wrap">{message}</pre>

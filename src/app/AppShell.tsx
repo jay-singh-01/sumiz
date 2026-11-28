@@ -48,12 +48,28 @@ function HelpButton({ wide }: { wide?: boolean }) {
       onClick={() => startTour(steps)}
       aria-label={t('help_tour')}
       className={cn(
-        'flex min-h-11 items-center justify-center gap-1 rounded-full border-2 border-marigold font-semibold text-gold-deep',
-        wide ? 'min-h-12 rounded-xl' : 'size-11',
+        'flex items-center justify-center gap-1 rounded-full border-2 border-marigold font-semibold text-gold-deep',
+        wide ? 'min-h-11 rounded-xl' : 'size-9',
       )}
     >
-      <HelpCircle className="size-6" />
+      <HelpCircle className={wide ? 'size-5' : 'size-[1.125rem]'} />
       {wide && t('help_tour')}
+    </button>
+  )
+}
+
+/** हि / EN switch, always one tap away in the phone top bar. */
+function LangToggle() {
+  const { t, lang, setLang } = useI18n()
+  return (
+    <button
+      type="button"
+      onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
+      aria-label={t('langSwitch')}
+      title={t('langSwitch')}
+      className="flex h-9 min-w-9 items-center justify-center rounded-full border-2 border-gold px-2 text-sm font-bold text-indigo-royal"
+    >
+      {lang === 'hi' ? 'EN' : 'हि'}
     </button>
   )
 }
@@ -62,9 +78,9 @@ function Brand({ compact }: { compact?: boolean }) {
   const { settings } = useSettings()
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <img src={settings.logoUrl ?? logoUrl} alt="" className={compact ? 'size-10' : 'size-14'} />
+      <img src={settings.logoUrl ?? logoUrl} alt="" className={compact ? 'size-8' : 'size-12'} />
       <div className="min-w-0">
-        <div className={cn('truncate font-display leading-tight text-rani', compact ? 'text-xl' : 'text-2xl')}>{settings.shopName}</div>
+        <div className={cn('truncate font-display leading-tight text-rani', compact ? 'text-base' : 'text-lg')}>{settings.shopName}</div>
         {!compact && <div className="truncate text-sm text-ink-muted">{settings.subLine}</div>}
       </div>
     </div>
@@ -109,7 +125,7 @@ export function AppShell() {
               end={n.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-12 items-center gap-3 rounded-xl px-3 text-lg font-semibold [&_svg]:size-6',
+                  'flex min-h-11 items-center gap-3 rounded-xl px-3 text-base font-semibold [&_svg]:size-5',
                   isActive ? 'bg-rani text-on-rani' : 'text-indigo-royal hover:bg-surface-2',
                 )
               }
@@ -125,7 +141,7 @@ export function AppShell() {
           <button
             type="button"
             onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-            className="min-h-12 rounded-xl border-2 border-gold font-semibold text-indigo-royal"
+            className="min-h-11 rounded-xl border-2 border-gold font-semibold text-indigo-royal"
           >
             {lang === 'hi' ? 'English' : 'हिंदी'}
           </button>
@@ -139,6 +155,7 @@ export function AppShell() {
             <div className="min-w-0 flex-1">
               <Brand compact />
             </div>
+            <LangToggle />
             <HelpButton />
             <span data-tour="sync">
               <SyncIndicator compact />
@@ -162,7 +179,7 @@ export function AppShell() {
                 end={n.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-16 flex-col items-center justify-center gap-0.5 text-[15px] font-semibold [&_svg]:size-7',
+                    'flex min-h-14 flex-col items-center justify-center gap-0.5 text-[13px] font-semibold [&_svg]:size-6',
                     isActive ? 'text-rani' : 'text-ink-muted',
                   )
                 }

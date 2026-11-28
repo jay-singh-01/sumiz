@@ -59,7 +59,7 @@ export function VoiceButton({ onText, className }: { onText: (text: string) => v
       aria-label={listening ? t('voice_listening') : t('voice_start')}
       aria-pressed={listening}
       className={cn(
-        'flex min-h-12 shrink-0 items-center gap-1 rounded-xl border-2 px-3 font-semibold',
+        'flex min-h-11 shrink-0 items-center gap-1 rounded-xl border-2 px-3 font-semibold',
         listening ? 'animate-pulse border-rani bg-rani text-on-rani' : 'border-line bg-surface text-indigo-royal',
         className,
       )}

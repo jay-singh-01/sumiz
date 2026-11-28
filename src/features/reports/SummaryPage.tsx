@@ -73,7 +73,7 @@ function Kpi({ label, value, format, tone = 'ink', hint }: { label: string; valu
     <Card className="flex flex-col gap-1 p-3">
       <span className="text-base text-ink-muted">{label}</span>
       {/* Hero figure: body face, proportional digits (per dataviz guidance). */}
-      <span className={cn('text-3xl font-bold', tone === 'rani' && 'text-rani', tone === 'emerald' && 'text-emerald-deep')}>
+      <span className={cn('text-2xl font-bold', tone === 'rani' && 'text-rani', tone === 'emerald' && 'text-emerald-deep')}>
         {value === null ? '—' : format(Math.round(shown * 100) / 100)}
       </span>
       {hint && <span className="text-sm text-ink-muted">{hint}</span>}
@@ -345,7 +345,7 @@ export function SummaryPage() {
       </Card>
 
       <div ref={reportRef} className="flex flex-col gap-4 bg-ivory">
-        <Card className="border-2 border-gold bg-surface-2 text-lg font-semibold">
+        <Card className="border-2 border-gold bg-surface-2 text-base font-semibold">
           🌙{' '}
           {t('sum_dayEnd', {
             collected: formatINR(m.day.collected).replace('₹', ''),

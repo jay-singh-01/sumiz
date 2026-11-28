@@ -136,8 +136,8 @@ function PaymentForm({
       <Card className="flex items-center gap-3">
         <Avatar name={customer.name} />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-xl font-semibold">{customer.name}</div>
-          <div className={cn('money text-lg font-semibold', balance > 0 ? 'text-rani' : 'text-emerald-deep')}>
+          <div className="truncate text-lg font-semibold">{customer.name}</div>
+          <div className={cn('money text-base font-semibold', balance > 0 ? 'text-rani' : 'text-emerald-deep')}>
             {balance > 0 ? `${t('led_balance')}: ${formatINR(balance)}` : balance < 0 ? `${t('led_credit')}: ${formatINR(-balance)}` : t('led_settled')}
           </div>
         </div>
@@ -145,7 +145,7 @@ function PaymentForm({
 
       {openBills.length > 0 && (
         <Card className="flex flex-col gap-2">
-          <span className="text-lg font-semibold">{t('pay_forBill')}</span>
+          <span className="text-base font-semibold">{t('pay_forBill')}</span>
           {openBills.map(({ bill, due }) => (
             <Chip
               key={bill.id}
@@ -179,14 +179,14 @@ function PaymentForm({
           inputMode="decimal"
           min={0}
           autoFocus
-          className="money text-3xl"
+          className="money text-2xl"
           value={amount}
           error={error}
           hint={suggested > 0 ? t('pay_fullDue', { amount: formatINR(suggested) }) : undefined}
           onChange={(e) => setAmount(e.target.value)}
         />
         <div className="flex flex-col gap-2">
-          <span className="text-lg font-semibold">{t('pay_mode')}</span>
+          <span className="text-base font-semibold">{t('pay_mode')}</span>
           <div className="flex flex-wrap gap-2">
             {PAYMENT_MODES.map((m) => (
               <Chip key={m} selected={mode === m} onClick={() => setMode(m)}>

@@ -219,7 +219,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
 
       {draft.restored && (
         <Card className="flex flex-wrap items-center gap-3 border-marigold bg-marigold/15">
-          <span className="flex-1 text-lg">📝 {t('draftRestored')}</span>
+          <span className="flex-1 text-base">📝 {t('draftRestored')}</span>
           <Button variant="ghost" size="md" onClick={() => draft.reset(initial)}>
             {t('discardDraft')}
           </Button>
@@ -230,7 +230,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
         <Card className="flex items-center gap-3">
           <Avatar name={customer.name} />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-xl font-semibold">{customer.name}</div>
+            <div className="truncate text-lg font-semibold">{customer.name}</div>
             <div className="money text-ink-muted">{customer.phone}</div>
           </div>
           {!existing && (
@@ -241,7 +241,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
         </Card>
       )}
       {customer && d.step > 1 && !existing && on('loyalty') && loyaltyN > 0 && (
-        <p className="rounded-xl border-2 border-marigold bg-marigold/15 p-3 text-lg font-semibold">🎁 {t('loy_note', { n: loyaltyN })}</p>
+        <p className="rounded-xl border-2 border-marigold bg-marigold/15 p-3 text-base font-semibold">🎁 {t('loy_note', { n: loyaltyN })}</p>
       )}
 
       <motion.div key={d.step} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18 }}>
@@ -307,7 +307,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
                   type="number"
                   inputMode="decimal"
                   min={0}
-                  className="money text-2xl"
+                  className="money text-xl"
                   value={d.advance}
                   placeholder="0"
                   onChange={(e) => set({ advance: e.target.value })}
@@ -322,7 +322,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
               </Card>
             )}
 
-            <Card className="flex flex-col gap-1 border-2 border-gold text-lg">
+            <Card className="flex flex-col gap-1 border-2 border-gold text-base">
               <div className="flex justify-between">
                 <span>{t('ord_total')}</span>
                 <span className="money font-bold">{formatINR(total)}</span>
@@ -336,7 +336,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
               {!existing && (
                 <div className="mt-1 flex justify-between rounded-xl bg-rani px-3 py-2 text-on-rani">
                   <span>{t('ord_balance')}</span>
-                  <span className="money text-2xl font-bold">{formatINR(Math.max(0, total - advance))}</span>
+                  <span className="money text-xl font-bold">{formatINR(Math.max(0, total - advance))}</span>
                 </div>
               )}
             </Card>
@@ -345,7 +345,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
       </motion.div>
 
       {error && (
-        <p role="alert" className="text-lg font-semibold text-danger">
+        <p role="alert" className="text-base font-semibold text-danger">
           ⚠️ {error}
         </p>
       )}
@@ -361,7 +361,7 @@ function OrderWizard({ existing }: { existing?: Stored<Order> }) {
             )}
             <div className="min-w-0 flex-1" data-tour="wizard-total">
               <div className="text-sm text-ink-muted">{t('ord_total')}</div>
-              <div className="money text-2xl font-bold text-rani">{formatINR(total)}</div>
+              <div className="money text-xl font-bold text-rani">{formatINR(total)}</div>
             </div>
             {d.step === 2 && !existing ? (
               <Button
@@ -417,7 +417,7 @@ export function CustomerStep({ customers, onPick }: { customers: Stored<Customer
   return (
     <div className="flex flex-col gap-3">
       <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-6 -translate-y-1/2 text-ink-muted" />
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-muted" />
         <input
           type="search"
           autoFocus
@@ -425,7 +425,7 @@ export function CustomerStep({ customers, onPick }: { customers: Stored<Customer
           onChange={(e) => setQ(e.target.value)}
           placeholder={t('ord_pickCustomer')}
           aria-label={t('ord_pickCustomer')}
-          className="min-h-14 w-full rounded-2xl border-2 border-line bg-surface pl-13 text-xl focus:border-rani focus:outline-none"
+          className="min-h-12 w-full rounded-2xl border-2 border-line bg-surface pl-13 text-lg focus:border-rani focus:outline-none"
         />
       </div>
       <ul className="flex flex-col gap-2">
@@ -438,12 +438,12 @@ export function CustomerStep({ customers, onPick }: { customers: Stored<Customer
             >
               <Avatar name={c.name} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-xl font-semibold">{c.name}</span>
+                <span className="block truncate text-lg font-semibold">{c.name}</span>
                 <span className="money block text-ink-muted">
                   {c.phone} {c.area && `· ${c.area}`}
                 </span>
               </span>
-              <ArrowRight className="size-6 text-ink-muted" />
+              <ArrowRight className="size-5 text-ink-muted" />
             </button>
           </li>
         ))}
@@ -489,7 +489,7 @@ function GarmentPicker({ garments, onPick, compact }: { garments: Stored<Garment
     )
   return (
     <ArchCard title={t('ord_addItem')}>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {list.map((g) => (
           <button
             key={g.id}
@@ -498,10 +498,10 @@ function GarmentPicker({ garments, onPick, compact }: { garments: Stored<Garment
               onPick(g)
               setOpen(false)
             }}
-            className="flex min-h-20 flex-col items-center justify-center rounded-2xl border-2 border-line bg-surface p-2 text-center active:border-rani"
+            className="flex min-h-20 flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-line bg-surface p-1.5 text-center active:border-rani"
           >
-            <span className="text-2xl">{g.icon}</span>
-            <span className="leading-tight font-semibold">{lang === 'hi' ? g.nameHi : g.nameEn}</span>
+            <span className="text-xl">{g.icon}</span>
+            <span className="text-sm leading-tight font-semibold">{lang === 'hi' ? g.nameHi : g.nameEn}</span>
             <span className="money text-sm text-ink-muted">{formatINR(g.defaultRate)}</span>
           </button>
         ))}
@@ -549,12 +549,12 @@ function ItemCard({
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1">
-            <span className="text-lg font-semibold">{t('ord_qty')}</span>
+            <span className="text-base font-semibold">{t('ord_qty')}</span>
             <div className="flex items-center gap-1">
               <Button variant="secondary" size="icon" aria-label="−" onClick={() => onChange({ qty: Math.max(1, item.qty - 1) })}>
                 <Minus />
               </Button>
-              <span className="money w-12 text-center text-2xl font-bold">{item.qty}</span>
+              <span className="money w-12 text-center text-xl font-bold">{item.qty}</span>
               <Button variant="secondary" size="icon" aria-label="+" onClick={() => onChange({ qty: Math.min(100, item.qty + 1) })}>
                 <Plus />
               </Button>
@@ -565,7 +565,7 @@ function ItemCard({
             type="number"
             inputMode="decimal"
             min={0}
-            className="money text-2xl"
+            className="money text-xl"
             value={item.rate}
             disabled={!canEditRates}
             hint={canEditRates ? undefined : t('helper_rateLocked')}
@@ -575,7 +575,7 @@ function ItemCard({
 
         {activeAddOns.length > 0 && (
           <div className="flex flex-col gap-2">
-            <span className="text-lg font-semibold">{t('ord_addOns')}</span>
+            <span className="text-base font-semibold">{t('ord_addOns')}</span>
             <div className="flex flex-wrap gap-2">
               {activeAddOns.map((a) => (
                 <Chip key={a.id} selected={item.addOns.some((x) => x.addOnId === a.id)} onClick={() => toggleAddOn(a)}>
@@ -585,7 +585,7 @@ function ItemCard({
             </div>
             {item.addOns.map((a, j) => (
               <label key={a.addOnId} className="flex items-center gap-3">
-                <span className="flex-1 text-lg">+ {a.name}</span>
+                <span className="flex-1 text-base">+ {a.name}</span>
                 <input
                   type="number"
                   inputMode="decimal"
@@ -615,7 +615,7 @@ function ItemCard({
           )}
         </div>
 
-        <div className="flex justify-between border-t border-line pt-2 text-lg">
+        <div className="flex justify-between border-t border-line pt-2 text-base">
           <span>{t('ord_total')}</span>
           <span className="money font-bold">{formatINR(itemTotal(item))}</span>
         </div>

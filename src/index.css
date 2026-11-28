@@ -119,11 +119,11 @@
 
 @layer base {
   html {
-    font-size: 106.25%; /* 17px base */
+    font-size: 100%; /* 16px base */
     -webkit-tap-highlight-color: transparent;
   }
   html.text-large {
-    font-size: 125%; /* large-text mode: 20px base */
+    font-size: 112.5%; /* large-text mode: 18px base */
   }
   body {
     background-color: var(--ivory);

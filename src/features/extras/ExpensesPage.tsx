@@ -48,7 +48,7 @@ export function ExpensesPage() {
       <PageHeader title={t('exp_title')} subtitle={`${t('exp_monthTotal')}: ${formatINR(monthTotal)}`} back="/more" />
       <ArchCard title={t('exp_add')} icon={<Plus />}>
         <div className="flex flex-col gap-3">
-          <span className="text-lg font-semibold">{t('exp_category')}</span>
+          <span className="text-base font-semibold">{t('exp_category')}</span>
           <div className="flex flex-wrap gap-2">
             {EXPENSE_CATEGORIES.map((c) => (
               <Chip key={c} selected={category === c} onClick={() => setCategory(c)}>
@@ -56,7 +56,7 @@ export function ExpensesPage() {
               </Chip>
             ))}
           </div>
-          <TextField label={t('exp_amount')} type="number" inputMode="decimal" min={0} className="money text-2xl" value={amount} error={error} onChange={(e) => setAmount(e.target.value)} />
+          <TextField label={t('exp_amount')} type="number" inputMode="decimal" min={0} className="money text-xl" value={amount} error={error} onChange={(e) => setAmount(e.target.value)} />
           <TextField label={t('pay_date')} type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
           <div className="flex items-end gap-2">
             <div className="flex-1">
@@ -68,7 +68,7 @@ export function ExpensesPage() {
         </div>
       </ArchCard>
       {sorted.length === 0 ? (
-        <Card className="text-lg text-ink-muted">{t('exp_none')}</Card>
+        <Card className="text-base text-ink-muted">{t('exp_none')}</Card>
       ) : (
         <ul className="flex flex-col gap-2">
           {sorted.map((e) => (
@@ -83,7 +83,7 @@ export function ExpensesPage() {
                   {e.note && ` · ${e.note}`}
                 </div>
               </div>
-              <span className="money text-lg font-bold">{formatINR(e.amount)}</span>
+              <span className="money text-base font-bold">{formatINR(e.amount)}</span>
               <Button
                 variant="ghost"
                 size="icon"

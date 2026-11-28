@@ -103,7 +103,7 @@ export function MigrationPage() {
         <p className="text-sm text-ink-muted">{t('mig_importHelp')}</p>
       </Card>
 
-      <p className={cn('text-lg font-semibold', check.problems.length ? 'text-danger' : 'text-emerald-deep')}>{t('mig_preview', { ok: check.valid.length, bad: check.problems.length })}</p>
+      <p className={cn('text-base font-semibold', check.problems.length ? 'text-danger' : 'text-emerald-deep')}>{t('mig_preview', { ok: check.valid.length, bad: check.problems.length })}</p>
 
       {rows.map((r, i) => {
         const problem = problemOf.get(i + 1)
@@ -150,7 +150,7 @@ export function MigrationPage() {
 
       <div className="pb-safe fixed inset-x-0 bottom-[4.5rem] z-20 border-t border-line bg-surface/95 px-4 pt-2 backdrop-blur md:bottom-0 md:left-[17rem]">
         <div className="mx-auto flex max-w-5xl items-center gap-3">
-          <span className="money flex-1 text-lg">{formatINR(check.valid.reduce((s, v) => s + v.balance, 0))}</span>
+          <span className="money flex-1 text-base">{formatINR(check.valid.reduce((s, v) => s + v.balance, 0))}</span>
           <Button variant="success" disabled={saving || !check.valid.length} onClick={() => void saveAll()}>
             <Save /> {t('mig_saveAll', { n: check.valid.length })}
           </Button>

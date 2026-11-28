@@ -40,12 +40,12 @@ export function MaterialsPage() {
   return (
     <div className="flex flex-col gap-4">
       <PageHeader title={t('mat_title')} back="/more" />
-      {list.length === 0 && <Card className="text-lg text-ink-muted">{t('mat_none')}</Card>}
+      {list.length === 0 && <Card className="text-base text-ink-muted">{t('mat_none')}</Card>}
       <ul className="flex flex-col gap-2">
         {list.map((m) => (
           <li key={m.id} className={cn('flex items-center gap-2 rounded-2xl border bg-surface p-3', isLow(m) ? 'border-2 border-danger' : 'border-line')}>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-lg font-semibold">{m.name}</div>
+              <div className="truncate text-base font-semibold">{m.name}</div>
               <div className="text-sm text-ink-muted">
                 {t('mat_min')}: {m.minQty} {m.unit}
                 {isLow(m) && <span className="ml-2 rounded-full bg-danger px-2 py-0.5 font-semibold text-on-danger">⚠️ {t('mat_lowItem')}</span>}
@@ -54,7 +54,7 @@ export function MaterialsPage() {
             <Button variant="secondary" size="icon" aria-label="−" onClick={() => bump(m, -1)}>
               <Minus />
             </Button>
-            <span className="money w-16 text-center text-xl font-bold">
+            <span className="money w-16 text-center text-lg font-bold">
               {m.qty}
               <span className="block text-xs font-normal text-ink-muted">{m.unit}</span>
             </span>

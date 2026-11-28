@@ -118,10 +118,10 @@ function BillEditor({ existing, order, customer, settings }: { existing?: Stored
         subtitle={`${customer.name}${existing ? ` · ${existing.billNumber}` : order ? ` · ${order.orderNumber}` : ''}`}
         back={existing ? `/bills/${existing.id}` : true}
       />
-      {existing && <p className="rounded-xl bg-marigold/15 p-3 text-lg">ℹ️ {t('bill_editHelp')}</p>}
+      {existing && <p className="rounded-xl bg-marigold/15 p-3 text-base">ℹ️ {t('bill_editHelp')}</p>}
       {draft.restored && (
         <Card className="flex flex-wrap items-center gap-3 border-marigold bg-marigold/15">
-          <span className="flex-1 text-lg">📝 {t('draftRestored')}</span>
+          <span className="flex-1 text-base">📝 {t('draftRestored')}</span>
           <Button variant="ghost" size="md" onClick={() => draft.reset(initial)}>
             {t('discardDraft')}
           </Button>
@@ -148,22 +148,22 @@ function BillEditor({ existing, order, customer, settings }: { existing?: Stored
             <TextField label={t('bill_item')} value={line.name} error={error && !line.name.trim() ? t('required') : undefined} onChange={(e) => setLine(i, { name: e.target.value })} />
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <span className="text-lg font-semibold">{t('ord_qty')}</span>
+                <span className="text-base font-semibold">{t('ord_qty')}</span>
                 <div className="flex items-center gap-1">
                   <Button variant="secondary" size="icon" aria-label="−" onClick={() => setLine(i, { qty: Math.max(1, line.qty - 1) })}>
                     <Minus />
                   </Button>
-                  <span className="money w-12 text-center text-2xl font-bold">{line.qty}</span>
+                  <span className="money w-12 text-center text-xl font-bold">{line.qty}</span>
                   <Button variant="secondary" size="icon" aria-label="+" onClick={() => setLine(i, { qty: Math.min(100, line.qty + 1) })}>
                     <Plus />
                   </Button>
                 </div>
               </div>
-              <TextField label={t('rate')} type="number" inputMode="decimal" min={0} className="money text-2xl" value={line.rate} disabled={!canEditRates} hint={canEditRates ? undefined : t('helper_rateLocked')} onChange={(e) => setLine(i, { rate: Math.max(0, Number(e.target.value) || 0) })} />
+              <TextField label={t('rate')} type="number" inputMode="decimal" min={0} className="money text-xl" value={line.rate} disabled={!canEditRates} hint={canEditRates ? undefined : t('helper_rateLocked')} onChange={(e) => setLine(i, { rate: Math.max(0, Number(e.target.value) || 0) })} />
             </div>
             {line.addOns.map((a, j) => (
               <div key={j} className="flex items-center gap-2">
-                <span className="text-lg">+</span>
+                <span className="text-base">+</span>
                 <input
                   aria-label={t('ord_addOns')}
                   className={cn(inputClass, 'min-w-0 flex-1')}
@@ -188,7 +188,7 @@ function BillEditor({ existing, order, customer, settings }: { existing?: Stored
               <Plus /> {t('ord_addOns')}
             </Button>
             {totals && (
-              <div className="flex justify-between border-t border-line pt-2 text-lg">
+              <div className="flex justify-between border-t border-line pt-2 text-base">
                 <span>{t('ord_total')}</span>
                 <span className="money font-bold">{formatINR(totals.lineTotals[i])}</span>
               </div>
@@ -202,7 +202,7 @@ function BillEditor({ existing, order, customer, settings }: { existing?: Stored
       </Button>
 
       <Card className="flex flex-col gap-3">
-        <span className="text-lg font-semibold">{t('bill_discount')}</span>
+        <span className="text-base font-semibold">{t('bill_discount')}</span>
         <div className="flex flex-wrap items-center gap-2">
           <Chip selected={d.discount.type === 'flat'} onClick={() => set({ discount: { ...d.discount, type: 'flat' } })}>
             {t('bill_discountFlat')}
@@ -225,7 +225,7 @@ function BillEditor({ existing, order, customer, settings }: { existing?: Stored
       </Card>
 
       {totals && (
-        <Card className="flex flex-col gap-1 border-2 border-gold text-lg">
+        <Card className="flex flex-col gap-1 border-2 border-gold text-base">
           <Row label={t('ord_total')} value={formatINR(totals.subtotal)} />
           {totals.discount > 0 && <Row label={t('bill_discount')} value={`− ${formatINR(totals.discount)}`} />}
           {totals.tax > 0 && <Row label={t('gst_line', { rate: d.gstPercent ?? 0 })} value={formatINR(totals.tax)} />}
@@ -234,7 +234,7 @@ function BillEditor({ existing, order, customer, settings }: { existing?: Stored
       )}
 
       {error && (
-        <p role="alert" className="text-lg font-semibold text-danger">
+        <p role="alert" className="text-base font-semibold text-danger">
           ⚠️ {error}
         </p>
       )}
@@ -243,7 +243,7 @@ function BillEditor({ existing, order, customer, settings }: { existing?: Stored
         <div className="mx-auto flex max-w-5xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <div className="text-sm text-ink-muted">{t('ord_total')}</div>
-            <div className="money text-2xl font-bold text-rani">{totals ? formatINR(totals.total) : '—'}</div>
+            <div className="money text-xl font-bold text-rani">{totals ? formatINR(totals.total) : '—'}</div>
           </div>
           <Button variant="success" onClick={save}>
             <Save /> {t('bill_issue')}

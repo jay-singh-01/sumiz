@@ -126,9 +126,9 @@ export function AuditPage() {
       </Card>
 
       {offline ? (
-        <Card className="text-lg text-ink-muted">📶 {t('au_offline')}</Card>
+        <Card className="text-base text-ink-muted">📶 {t('au_offline')}</Card>
       ) : shown.length === 0 && !loading ? (
-        <Card className="flex items-center gap-4 text-lg text-ink-muted">
+        <Card className="flex items-center gap-4 text-base text-ink-muted">
           <Paisley className="h-14 w-11 shrink-0 text-gold" /> {t('au_none')}
         </Card>
       ) : (
@@ -143,11 +143,11 @@ export function AuditPage() {
                   <History className="mt-1 size-5 shrink-0 text-gold-deep" />
                   <div className="min-w-0 flex-1">
                     {href ? (
-                      <Link to={href} className="text-lg text-indigo-royal underline">
+                      <Link to={href} className="text-base text-indigo-royal underline">
                         {text}
                       </Link>
                     ) : (
-                      <span className="text-lg">{text}</span>
+                      <span className="text-base">{text}</span>
                     )}
                     <div className="money text-sm text-ink-muted">
                       {atMs ? new Date(atMs).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : ''} · {r.device}

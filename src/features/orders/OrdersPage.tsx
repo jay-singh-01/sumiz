@@ -84,18 +84,18 @@ export function OrdersPage() {
       </Button>
 
       <div className="relative mb-3">
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-6 -translate-y-1/2 text-ink-muted" />
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-muted" />
         <input
           type="search"
           value={q}
           onChange={(e) => set('q', e.target.value)}
           placeholder={t('ord_searchHint')}
           aria-label={t('ord_searchHint')}
-          className="min-h-14 w-full rounded-2xl border-2 border-line bg-surface pr-14 pl-13 text-xl focus:border-rani focus:outline-none"
+          className="min-h-12 w-full rounded-2xl border-2 border-line bg-surface pr-14 pl-13 text-lg focus:border-rani focus:outline-none"
         />
         {q && (
           <button type="button" aria-label="clear" onClick={() => set('q', '')} className="absolute top-1/2 right-2 grid size-11 -translate-y-1/2 place-items-center text-ink-muted">
-            <X className="size-6" />
+            <X className="size-5" />
           </button>
         )}
       </div>
@@ -117,7 +117,7 @@ export function OrdersPage() {
           ))}
         </div>
       ) : list.length === 0 ? (
-        <Card className="flex items-center gap-4 text-lg text-ink-muted">
+        <Card className="flex items-center gap-4 text-base text-ink-muted">
           <Paisley className="h-16 w-12 shrink-0 text-gold" /> {t('ord_none')}
         </Card>
       ) : filter === 'open' && !deferred ? (

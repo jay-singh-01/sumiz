@@ -30,7 +30,7 @@ import { customerSchema, type Customer } from './schema'
 type Tab = 'measurements' | 'orders' | 'money'
 
 // Icon above label so all three fit on a 360px phone.
-const ACTION = 'min-h-16 flex-col gap-0.5 px-1 text-base'
+const ACTION = 'min-h-14 flex-col gap-0.5 px-1 text-base'
 
 export function CustomerProfilePage() {
   const { id = '' } = useParams()
@@ -67,8 +67,8 @@ export function CustomerProfilePage() {
         <div className="flex items-center gap-4">
           <Avatar name={c.name} size="lg" />
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl break-words">{c.name}</h1>
-            {c.phone && <div className="money text-lg">{formatPhone(c.phone)}</div>}
+            <h1 className="text-2xl break-words">{c.name}</h1>
+            {c.phone && <div className="money text-base">{formatPhone(c.phone)}</div>}
             {c.area && (
               <div className="flex items-center gap-1 text-ink-muted">
                 <MapPin className="size-4" /> {c.area}
@@ -96,13 +96,13 @@ export function CustomerProfilePage() {
         </div>
         {/* Derived from bills − payments in Phase 6. */}
         <button type="button" onClick={() => setTab('money')} className="flex items-center justify-between rounded-xl bg-surface-2 px-4 py-3 text-left">
-          <span className="flex items-center gap-2 text-lg">
+          <span className="flex items-center gap-2 text-base">
             <IndianRupee className="size-5 text-rani" /> {t('balance_label')}
           </span>
-          <BalanceText balance={balances.get(c.id) ?? 0} className="text-2xl" />
+          <BalanceText balance={balances.get(c.id) ?? 0} className="text-xl" />
         </button>
         {(c.address || c.notes || c.referredBy || c.birthday || c.anniversary) && (
-          <dl className="grid gap-1 text-lg">
+          <dl className="grid gap-1 text-base">
             {c.address && <Detail label={t('cust_address')} value={c.address} />}
             {c.referredBy && <Detail label={t('cust_referredBy')} value={c.referredBy} />}
             {c.birthday && <Detail label={t('cust_birthday')} value={formatDate(fromISODate(c.birthday))} />}
@@ -185,7 +185,7 @@ function MeasurementsTab({ customerId }: { customerId: string }) {
         </Link>
       </Button>
       {groups.length === 0 && (
-        <Card className="flex items-center gap-4 text-lg text-ink-muted">
+        <Card className="flex items-center gap-4 text-base text-ink-muted">
           <Paisley className="h-16 w-12 shrink-0 text-gold" /> {t('meas_none')}
         </Card>
       )}
@@ -243,7 +243,7 @@ function MeasurementCard({
             type="button"
             onClick={() => setShowHistory((s) => !s)}
             aria-expanded={showHistory}
-            className="mt-3 flex min-h-12 items-center gap-2 font-semibold text-indigo-royal"
+            className="mt-3 flex min-h-11 items-center gap-2 font-semibold text-indigo-royal"
           >
             <ChevronDown className={`size-5 transition ${showHistory ? 'rotate-180' : ''}`} /> {t('meas_history', { n: list.length - 1 })}
           </button>
@@ -279,7 +279,7 @@ function ValuesGrid({ m, garment, lang }: { m: Measurement; garment?: GarmentTyp
           {keys.map((k) => (
             <div key={k} className="flex justify-between gap-2 border-b border-line py-1">
               <dt className="text-ink-muted">{labelFor(k)}</dt>
-              <dd className="money text-lg font-bold">{m.values[k]}</dd>
+              <dd className="money text-base font-bold">{m.values[k]}</dd>
             </div>
           ))}
         </dl>
@@ -302,7 +302,7 @@ function OrdersTab({ customerId }: { customerId: string }) {
           <Plus /> {t('ord_newFor')}
         </Link>
       </Button>
-      {mine.length === 0 && <Card className="text-center text-lg text-ink-muted">{t('ord_none')}</Card>}
+      {mine.length === 0 && <Card className="text-center text-base text-ink-muted">{t('ord_none')}</Card>}
       {mine.map((o) => (
         <OrderCard key={o.id} order={o} today={today} />
       ))}

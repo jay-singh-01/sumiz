@@ -43,15 +43,15 @@ export function MeasurementPage() {
     return (
       <div>
         <PageHeader title={t('meas_pickGarment')} subtitle={customer.name} back={`/customers/${customerId}`} />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {list.map((g) => (
             <Link
               key={g.id}
               to={`?garment=${g.id}`}
-              className="flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-line bg-surface p-3 text-center shadow-sm active:border-rani"
+              className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-xl border-2 border-line bg-surface p-1.5 text-center shadow-sm active:border-rani"
             >
-              <span className="text-3xl">{g.icon}</span>
-              <span className="text-lg leading-tight font-semibold">{lang === 'hi' ? g.nameHi : g.nameEn}</span>
+              <span className="text-xl">{g.icon}</span>
+              <span className="text-sm leading-tight font-semibold">{lang === 'hi' ? g.nameHi : g.nameEn}</span>
               {measured.has(g.id) && <span className="text-sm text-emerald-deep">✓</span>}
             </Link>
           ))}
@@ -115,7 +115,7 @@ function MeasurementForm({ customer, garment, previous }: { customer: Stored<Cus
 
       {draft.restored && (
         <Card className="flex flex-wrap items-center gap-3 border-marigold bg-marigold/15">
-          <span className="flex-1 text-lg">📝 {t('draftRestored')}</span>
+          <span className="flex-1 text-base">📝 {t('draftRestored')}</span>
           <Button variant="ghost" size="md" onClick={() => draft.reset(initial)}>
             {t('discardDraft')}
           </Button>
@@ -129,17 +129,17 @@ function MeasurementForm({ customer, garment, previous }: { customer: Stored<Cus
       )}
 
       <Card className="flex flex-col gap-4">
-        {garment.measurementFields.length === 0 && <p className="text-lg text-ink-muted">{t('meas_noFields')}</p>}
+        {garment.measurementFields.length === 0 && <p className="text-base text-ink-muted">{t('meas_noFields')}</p>}
         <div className="grid grid-cols-2 gap-3">
           {garment.measurementFields.map((f) => (
             <label key={f.key} className="flex flex-col gap-1">
-              <span className="text-lg leading-tight font-semibold">
+              <span className="text-base leading-tight font-semibold">
                 {lang === 'hi' ? f.labelHi : f.labelEn}
                 {previous?.values[f.key] && <span className="block text-sm font-normal text-ink-muted">({previous.values[f.key]})</span>}
               </span>
               <div className="relative">
                 <input
-                  className={cn(inputClass, "money pr-14 text-2xl")}
+                  className={cn(inputClass, "money pr-14 text-xl")}
                   inputMode={f.unit === 'text' ? 'text' : 'decimal'}
                   value={m.values[f.key] ?? ''}
                   onChange={(e) => setValue(f.key, e.target.value)}

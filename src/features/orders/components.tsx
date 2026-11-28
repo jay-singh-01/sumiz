@@ -83,7 +83,7 @@ export function OrderCard({
       <Link to={`/orders/${order.id}`} className="block p-3 active:bg-surface-2">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <div className="truncate text-xl font-semibold">{order.customerName}</div>
+            <div className="truncate text-lg font-semibold">{order.customerName}</div>
             <div className="money text-sm text-ink-muted">{order.orderNumber}</div>
           </div>
           {!compact && <StatusChip status={order.status} />}
@@ -105,7 +105,7 @@ export function OrderCard({
             haptic('success')
             onAdvance(order)
           }}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-b-2xl border-t border-line font-semibold text-indigo-royal active:bg-surface-2"
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-b-2xl border-t border-line font-semibold text-indigo-royal active:bg-surface-2"
         >
           {t('ord_moveTo', { status: t(`status_${next}`) })} <ArrowRight className="size-5" />
         </button>

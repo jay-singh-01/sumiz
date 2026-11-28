@@ -37,7 +37,7 @@ export function PhotoPicker({ url, folder, label, onChange }: { url: string | nu
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-lg font-semibold">{label}</span>
+      {url && <span className="text-sm font-semibold">{label}</span>}
       {url && (
         <div className="relative w-fit">
           <a href={url} target="_blank" rel="noreferrer">
@@ -47,9 +47,9 @@ export function PhotoPicker({ url, folder, label, onChange }: { url: string | nu
             type="button"
             aria-label={t('photo_remove')}
             onClick={() => onChange(null)}
-            className="absolute -top-2 -right-2 grid size-10 place-items-center rounded-full bg-danger text-on-danger shadow"
+            className="absolute -top-2 -right-2 grid size-9 place-items-center rounded-full bg-danger text-on-danger shadow"
           >
-            <X className="size-5" />
+            <X className="size-4" />
           </button>
         </div>
       )}
@@ -65,8 +65,15 @@ export function PhotoPicker({ url, folder, label, onChange }: { url: string | nu
           e.target.value = ''
         }}
       />
-      <Button variant="secondary" size="md" className="self-start" disabled={busy} onClick={() => input.current?.click()}>
-        {busy ? <Loader2 className="animate-spin" /> : <Camera />} {busy ? t('photo_uploading') : t('photo_add')}
+      {/* Quiet dashed button: optional, so it shouldn't compete with the main actions. */}
+      <Button
+        variant="ghost"
+        size="md"
+        className="min-h-10 self-start border-2 border-dashed border-line px-3 text-[15px] [&_svg]:size-[1.125rem]"
+        disabled={busy}
+        onClick={() => input.current?.click()}
+      >
+        {busy ? <Loader2 className="animate-spin" /> : <Camera />} {busy ? t('photo_uploading') : url ? t('photo_change') : t('photo_addLabel', { label })}
       </Button>
     </div>
   )

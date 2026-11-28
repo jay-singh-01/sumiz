@@ -58,7 +58,7 @@ export function SyncIndicator({ compact }: { compact?: boolean }) {
         role="status"
         aria-live="polite"
         title={view.text}
-        className={cn('inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold [&_svg]:size-4', view.cls)}
+        className={cn('inline-flex min-h-9 items-center gap-1.5 rounded-full text-sm font-semibold [&_svg]:size-[1.125rem]', compact ? 'min-w-9 justify-center px-2' : 'px-3', view.cls)}
       >
         {view.icon}
         <span className={cn(compact && 'sr-only sm:not-sr-only')}>{view.text}</span>

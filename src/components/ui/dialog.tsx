@@ -30,8 +30,8 @@ export function ConfirmDialog({
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px]" />
         <D.Content className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md rounded-[var(--radius-card)] border-2 border-gold bg-surface p-5 shadow-2xl sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
-          <D.Title className="font-display text-2xl text-indigo-royal">{title}</D.Title>
-          {body && <D.Description className="mt-2 text-lg text-ink">{body}</D.Description>}
+          <D.Title className="font-display text-xl text-indigo-royal">{title}</D.Title>
+          {body && <D.Description className="mt-2 text-base text-ink">{body}</D.Description>}
           <div className="mt-5 grid grid-cols-2 gap-3">
             <Button
               variant={danger ? 'danger' : 'primary'}
