@@ -1,0 +1,55 @@
+name: Deploy
+
+# Every push to main: check, build, and publish to Cloudflare Pages.
+# Nothing is published if lint, typecheck or the unit tests fail.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push replaces a queued one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+      # Firebase web-app settings are public identifiers (the security rules
+      # protect the data); they live in GitHub Secrets only to keep them out of git.
+      - name: Build
+        run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_USE_EMULATORS: 'false'
+
+      # Refuse to publish a build that can't reach Firebase (e.g. a missing secret).
+      - name: Check build has Firebase settings
+        run: |
+          if [ -z "${{ secrets.VITE_FIREBASE_PROJECT_ID }}" ]; then echo "::error::Secret VITE_FIREBASE_PROJECT_ID is missing"; exit 1; fi
+          grep -rq "${{ secrets.VITE_FIREBASE_PROJECT_ID }}" dist/assets || { echo "::error::Firebase settings not found in the build"; exit 1; }
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=sumitra-kala-kendra --branch=main --commit-dirty=true

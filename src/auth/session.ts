@@ -135,6 +135,7 @@ export function watchMember(
   uid: string,
   onMember: (m: Member | null) => void,
   onRevoked: () => void,
+  onError: (code: string) => void = () => {},
 ): () => void {
   const ref = doc(db, 'shops', shopId, 'users', uid)
   let unsub = () => {}
@@ -145,7 +146,10 @@ export function watchMember(
       ref,
       (snap) => onMember(snap.exists() ? ({ id: snap.id, ...snap.data({ serverTimestamps: 'estimate' }) } as Member) : null),
       async (err) => {
-        if (err.code !== 'permission-denied') return console.error('Member listener failed', err)
+        if (err.code !== 'permission-denied') {
+          console.error('Member listener failed', err)
+          return onError(err.code)
+        }
         // Denied can also mean "your new membership hasn't reached the server
         // yet" (first run / just joined). Wait for our queued writes, then retry;
         // only a denial with nothing pending means revoked or removed.

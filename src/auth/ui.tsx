@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import logoUrl from '@/assets/logo.svg'
 import { Button } from '@/components/ui/button'
 import { LeheriyaDivider } from '@/design/motifs'
@@ -56,6 +56,61 @@ export function FullScreenMessage({ children }: { children: ReactNode }) {
       {children}
     </main>
   )
+}
+
+/**
+ * "Opening…" that never spins forever: after a short wait (or at once when
+ * something failed) it says what it is stuck on and offers a way out.
+ */
+export function LoadingScreen({ step, problem, onSignOut }: { step: string; problem: string | null; onSignOut: () => void }) {
+  const { t } = useI18n()
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const id = setTimeout(() => setSlow(true), 15_000)
+    return () => clearTimeout(id)
+  }, [])
+  const stuck = slow || !!problem
+  return (
+    <FullScreenMessage>
+      {t('loading')}
+      {stuck && (
+        <div className="flex w-full max-w-sm flex-col gap-3 rounded-2xl border-2 border-marigold bg-surface p-4 text-left text-base text-ink">
+          <p className="font-semibold">{problem === 'no-member' ? t('stuck_noMember') : t('stuck_title')}</p>
+          {problem !== 'no-member' && <p className="text-ink-muted">{t('stuck_help')}</p>}
+          <Button block onClick={() => window.location.reload()}>
+            {t('stuck_retry')}
+          </Button>
+          <Button variant="secondary" block onClick={() => void refreshApp()}>
+            {t('stuck_refresh')}
+          </Button>
+          <Button variant="ghost" block onClick={onSignOut}>
+            {t('stuck_signOut')}
+          </Button>
+          {/* Shown so a screenshot tells us exactly where it stopped. */}
+          <p className="text-xs break-all text-ink-muted">
+            {step}
+            {problem ? ` · ${problem}` : ''}
+          </p>
+        </div>
+      )}
+    </FullScreenMessage>
+  )
+}
+
+/**
+ * Drops the cached app files (service worker + its caches) and reloads, so a
+ * stale copy of the app can't keep failing. Saved shop data is in IndexedDB
+ * and is not touched, so unsent work stays safe.
+ */
+async function refreshApp(): Promise<void> {
+  try {
+    const regs = (await navigator.serviceWorker?.getRegistrations()) ?? []
+    await Promise.all(regs.map((r) => r.unregister()))
+    const keys = (await caches?.keys()) ?? []
+    await Promise.all(keys.map((k) => caches.delete(k)))
+  } finally {
+    window.location.reload()
+  }
 }
 
 /** Large on-screen keypad: easier than the phone keyboard for a 4-digit PIN. */

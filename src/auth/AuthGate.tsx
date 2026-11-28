@@ -22,7 +22,7 @@ import {
   type Member,
   type Membership,
 } from './session'
-import { FullScreenMessage } from './ui'
+import { FullScreenMessage, LoadingScreen } from './ui'
 
 interface Session {
   user: User
@@ -54,6 +54,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const [member, setMember] = useState<Member | null | undefined>(undefined)
   const [locked, setLocked] = useState(true)
   const [justSignedIn, setJustSignedIn] = useState(false)
+  // Why we're still on the loading screen, if something went wrong.
+  const [problem, setProblem] = useState<string | null>(null)
   const loginLogged = useRef(false)
 
   useEffect(
@@ -64,6 +66,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
         setMembership(null)
         setMember(undefined)
         setJustSignedIn(fresh)
+        setProblem(null)
         loginLogged.current = false
         // A "forgot PIN" reset is honoured only right after a fresh Google sign-in.
         setLocked(!(fresh && pinResetRequested()))
@@ -74,7 +77,12 @@ export function AuthGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!user) return
     let cancelled = false
-    void findMembership(user).then((m) => !cancelled && setMembership(m))
+    findMembership(user)
+      .then((m) => !cancelled && setMembership(m))
+      .catch((e: { code?: string; message?: string }) => {
+        console.error('Membership lookup failed', e)
+        if (!cancelled) setProblem(e.code ?? e.message ?? 'unknown')
+      })
     return () => {
       cancelled = true
     }
@@ -84,7 +92,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!user || !shopId) return
-    return watchMember(shopId, user.uid, setMember, () => void signOut(auth))
+    return watchMember(shopId, user.uid, setMember, () => void signOut(auth), setProblem)
   }, [user, shopId])
 
   const ctx = useMemo<WriteCtx | null>(
@@ -143,7 +151,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (user === undefined) return <FullScreenMessage>{t('loading')}</FullScreenMessage>
   if (user === null) return <SignInScreen />
-  if (membership === null) return <FullScreenMessage>{t('loading')}</FullScreenMessage>
+  const leave = () => void signOut(auth)
+  if (membership === null) return <LoadingScreen step="membership" problem={problem} onSignOut={leave} />
 
   if (membership.kind !== 'member') {
     const toMember = (id: string) => setMembership({ kind: 'member', shopId: id })
@@ -153,7 +162,9 @@ export function AuthGate({ children }: { children: ReactNode }) {
     return <SetupScreen user={user} onDone={toMember} />
   }
 
-  if (!member || !ctx || !shopId) return <FullScreenMessage>{t('loading')}</FullScreenMessage>
+  // member === null: signed in, pointed at a shop, but no member record there.
+  if (!member || !ctx || !shopId)
+    return <LoadingScreen step={`member:${shopId ?? '-'}`} problem={member === null ? 'no-member' : problem} onSignOut={leave} />
 
   // No PIN yet, or a "forgot PIN" reset right after re-signing in with Google.
   if (!member.pinHash || (pinResetRequested() && !locked)) return <SetPinScreen onPin={onPin} />

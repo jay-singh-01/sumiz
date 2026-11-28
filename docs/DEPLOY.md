@@ -33,11 +33,23 @@ Cloudflare Pages hosts the built app for free: unlimited bandwidth, 500 builds a
 
 `public/_redirects` sends every path to `index.html`, so links like `/orders/abc` work on reload.
 
-## 2. Every update
+## 2. Every update (automatic)
 
-Push to `main`. Cloudflare builds and publishes within a couple of minutes. Phones pick up the new version the next time the app is opened, because the PWA updates itself in the background. Your data is never touched by a deploy.
+`.github/workflows/deploy.yml` runs on every push to `main`. It runs lint, typecheck and the unit tests, builds the app, and publishes it to the Cloudflare Pages project **sumitra-kala-kendra**. If any check fails, nothing is published and the live site stays as it was. Phones pick up the new version the next time the app is opened.
 
-When `firestore.rules` changes, publish it separately in **Firebase console → Databases & Storage → Firestore → Rules**: paste the file and click **Publish**. The proxy blocks `firebase deploy` on the office network.
+The live project was created by **direct upload**: Cloudflare's GitHub connection looped on the office network. The workflow publishes with `wrangler` instead, so the Cloudflare GitHub app isn't needed.
+
+One-time setup: add these **repository secrets** under GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Where to get it |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → profile icon → **My Profile → API Tokens → Create Token → Custom token**, permission **Account · Cloudflare Pages · Edit** |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare → Workers & Pages overview, right-hand panel "Account ID" |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MESSAGING_SENDER_ID` | Same values as your `.env.local` |
+
+Check the result in the repo's **Actions** tab: green means it's live. To redeploy without a code change, open **Actions → Deploy → Run workflow**.
+
+When `firestore.rules` changes, publish it separately in **Firebase console → Databases & Storage → Firestore → Rules**: paste the file and click **Publish**.
 
 ## 3. Install on Sumitra's phone
 
