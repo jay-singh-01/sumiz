@@ -15,6 +15,7 @@ import {
   findMembership,
   logLogin,
   pinResetRequested,
+  resetLocalCopy,
   savePin,
   signOutAllDevices,
   signOutHere,
@@ -164,7 +165,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   // member === null: signed in, pointed at a shop, but no member record there.
   if (!member || !ctx || !shopId)
-    return <LoadingScreen step={`member:${shopId ?? '-'}`} problem={member === null ? 'no-member' : problem} onSignOut={leave} />
+    return <LoadingScreen step={`member:${shopId ?? '-'}`} problem={member === null ? 'no-member' : problem} onSignOut={leave} onResetCopy={() => void resetLocalCopy()} />
 
   // No PIN yet, or a "forgot PIN" reset right after re-signing in with Google.
   if (!member.pinHash || (pinResetRequested() && !locked)) return <SetPinScreen onPin={onPin} />

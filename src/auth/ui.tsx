@@ -62,7 +62,7 @@ export function FullScreenMessage({ children }: { children: ReactNode }) {
  * "Opening…" that never spins forever: after a short wait (or at once when
  * something failed) it says what it is stuck on and offers a way out.
  */
-export function LoadingScreen({ step, problem, onSignOut }: { step: string; problem: string | null; onSignOut: () => void }) {
+export function LoadingScreen({ step, problem, onSignOut, onResetCopy }: { step: string; problem: string | null; onSignOut: () => void; onResetCopy?: () => void }) {
   const { t } = useI18n()
   const [slow, setSlow] = useState(false)
   useEffect(() => {
@@ -77,7 +77,12 @@ export function LoadingScreen({ step, problem, onSignOut }: { step: string; prob
         <div className="flex w-full max-w-sm flex-col gap-3 rounded-2xl border-2 border-marigold bg-surface p-4 text-left text-base text-ink">
           <p className="font-semibold">{problem === 'no-member' ? t('stuck_noMember') : t('stuck_title')}</p>
           {problem !== 'no-member' && <p className="text-ink-muted">{t('stuck_help')}</p>}
-          <Button block onClick={() => window.location.reload()}>
+          {problem === 'no-member' && onResetCopy && (
+            <Button block onClick={onResetCopy}>
+              {t('stuck_resetCopy')}
+            </Button>
+          )}
+          <Button block variant={problem === 'no-member' ? 'secondary' : 'primary'} onClick={() => window.location.reload()}>
             {t('stuck_retry')}
           </Button>
           <Button variant="secondary" block onClick={() => void refreshApp()}>

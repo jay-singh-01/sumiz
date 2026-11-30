@@ -6,7 +6,18 @@ import {
   signOut,
   type User,
 } from 'firebase/auth'
-import { collection, doc, getDoc, getDocFromCache, onSnapshot, waitForPendingWrites, writeBatch, type DocumentReference } from 'firebase/firestore'
+import {
+  clearIndexedDbPersistence,
+  collection,
+  doc,
+  getDoc,
+  getDocFromCache,
+  onSnapshot,
+  terminate,
+  waitForPendingWrites,
+  writeBatch,
+  type DocumentReference,
+} from 'firebase/firestore'
 import { auth, db, googleProvider } from '@/lib/firebase'
 import { DEFAULT_SETTINGS, inviteSchema, settingsSchema, shopSchema, userSchema, type Invite, type ShopUser } from '@/data/schemas'
 import type { Language, Stored } from '@/data/types'
@@ -165,6 +176,20 @@ export function watchMember(
   return () => {
     stopped = true
     unsub()
+  }
+}
+
+/**
+ * Throws away this phone's offline copy of the database and reloads.
+ * Only offered when the signed-in account has no member record, i.e. a stale
+ * copy points at a shop it isn't part of; no shop work can be pending then.
+ */
+export async function resetLocalCopy(): Promise<void> {
+  try {
+    await terminate(db)
+    await clearIndexedDbPersistence(db)
+  } finally {
+    window.location.reload()
   }
 }
 
